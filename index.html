@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password Generator | Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a class="brand" href="index.html">🔐 Password Generator</a>
+            <nav class="nav-links">
+                <a class="active" href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="test.html">Password Test</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-home">
+        <section class="card hero-card">
+            <div class="hero-copy">
+                <h1>Generate secure passwords instantly</h1>
+                <p>Create strong random passwords with custom length and character options, then save your recent
+                    settings automatically.</p>
+            </div>
+            <div class="password-display-wrap">
+                <label for="generatedPassword">Generated Password</label>
+                <div class="password-display-row">
+                    <input id="generatedPassword" type="text" readonly placeholder="Click Generate" />
+                    <button id="copyBtn" class="btn secondary">Copy</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="card generator-card">
+            <h2>Password Generator</h2>
+            <div class="form-grid">
+                <label class="field">
+                    <span>Password length</span>
+                    <div class="range-row">
+                        <input id="lengthRange" type="range" min="6" max="64" value="16" />
+                        <input id="lengthNumber" type="number" min="6" max="64" value="16" />
+                    </div>
+                </label>
+
+                <div class="checkbox-grid">
+                    <label><input id="includeUppercase" type="checkbox" checked /> Uppercase (A-Z)</label>
+                    <label><input id="includeLowercase" type="checkbox" checked /> Lowercase (a-z)</label>
+                    <label><input id="includeNumbers" type="checkbox" checked /> Numbers (0-9)</label>
+                    <label><input id="includeSymbols" type="checkbox" checked /> Symbols (!@#$)</label>
+                </div>
+            </div>
+
+            <div class="actions-row">
+                <button id="generateBtn" class="btn primary">Generate Password</button>
+                <button id="clearHistoryBtn" class="btn ghost">Clear History</button>
+            </div>
+
+            <p id="generatorMessage" class="inline-message" aria-live="polite"></p>
+
+            <div class="history-wrap">
+                <h3>Recent Generated Passwords</h3>
+                <ul id="generatedHistory" class="history-list"></ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Password Generator | Password Test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">🔐 Password Generator</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a class="active" href="test.html">Password Test</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <section class="card test-card">
+      <h1>Password Test</h1>
+      <p>Type your password below to estimate its strength and see practical improvement tips.</p>
+
+      <label class="field" for="passwordToTest">
+        <span>Your password</span>
+        <input id="passwordToTest" type="text" placeholder="Enter password to test" autocomplete="off" />
+      </label>
+
+      <button id="testPasswordBtn" class="btn primary">Test Password</button>
+
+      <div class="meter-wrap" aria-live="polite">
+        <div class="meter-bar-bg">
+          <div id="strengthBar" class="meter-bar"></div>
+        </div>
+        <p><strong>Strength:</strong> <span id="strengthLabel">Not tested</span></p>
+      </div>
+
+      <ul id="strengthTips" class="tips-list"></ul>
+
+      <div class="history-wrap">
+        <h2>Recent Password Tests</h2>
+        <ul id="testedHistory" class="history-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
